@@ -40,7 +40,7 @@
         .label-text {
             font-weight: 800;
             font-size: 1.1rem;
-            color: #475569;
+            color: #1b1c1d;
             margin-bottom: 5px;
             display: block;
         }
@@ -51,7 +51,7 @@
             padding: 15px 25px;
             border-left: 10px solid #1e293b;
             font-weight: 800;
-            font-size: 1.5rem;
+            font-size: 2rem;
             margin-bottom: 25px;
             color: #1e293b;
             display: flex;
@@ -62,10 +62,10 @@
 
         /* Card หน้าหลัก */
         .green-book-card {
-            background: linear-gradient(145deg, #064e3b 0%, #065f46 100%);
+            background: linear-gradient(145deg, #00b63d 0%, #065f46 150%);
             border-radius: 20px 50px 50px 20px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-            border-left: 20px solid #022c22;
+            border-left: 20px solid #0555053f;
             cursor: pointer;
             transition: all 0.2s;
             min-height: 220px;
@@ -121,9 +121,11 @@
             z-index: 9999;
             display: none;
             box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-        }
-    </style>
-</head>
+        } 
+
+        </style>        
+    </head>
+
 <body class="pb-20">
 
     <div id="toast">✅ บันทึกสำเร็จ</div>
@@ -136,9 +138,9 @@
                     <h1 class="text-5xl font-black text-slate-900 tracking-tight">ตงมอเตอร์ ยะลา</h1>
                     <p class="text-slate-600 text-xl font-bold mt-1">ระบบจัดการสมุดคู่มือจดทะเบียนรถ</p>
                 </div>
-                <button onclick="toggleSettings()" class="p-4 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-all text-3xl">⚙️</button>
+                <button onclick="toggleSettings()" class="p-4 bg-slate-400 rounded-2xl hover:bg-slate-800 transition-all text-3xl">⚙️</button>
             </div>
-            <button onclick="openForm()" class="bg-blue-600 hover:bg-blue-700 text-white px-12 py-7 rounded-3xl font-black text-3xl shadow-2xl transition-all active:scale-90 w-full md:w-auto">
+            <button onclick="openForm()" class="bg-blue-600 hover:bg-blue-700 text-white px-12 py-7 rounded-3xl font-black text-5xl shadow-2xl transition-all active:scale-90 w-full md:w-auto">
                 + เพิ่มรถใหม่
             </button>
         </div>
@@ -148,12 +150,12 @@
         <div class="mb-12 flex flex-col md:flex-row gap-6">
             <div class="relative flex-grow">
                 <span class="absolute left-6 top-1/2 -translate-y-1/2 text-3xl">🔍</span>
-                <input type="text" id="searchInput" oninput="render()" placeholder="ค้นทะเบียน, ยี่ห้อ, ชื่อลูกค้า..." class="w-full p-7 pl-20 rounded-3xl border-4 border-slate-200 text-2xl font-black outline-none focus:border-blue-500 shadow-md">
+                <input type="text" id="searchInput" oninput="render()" placeholder="ค้นทะเบียน, ยี่ห้อ, ชื่อลูกค้า..." class="w-full p-7 pl-20 rounded-3xl border-4 border-slate-500 text-2xl font-black outline-none focus:border-blue-500 shadow-md">
             </div>
             <div class="flex gap-3">
-                <button onclick="setFilter('all')" id="btn-all" class="flex-1 md:flex-none px-8 py-6 rounded-2xl font-black text-xl bg-slate-900 text-white shadow-lg">ทั้งหมด</button>
-                <button onclick="setFilter('ready')" id="btn-ready" class="flex-1 md:flex-none px-8 py-6 rounded-2xl font-black text-xl bg-white border-4 border-slate-200 text-slate-600">พร้อมขาย</button>
-                <button onclick="setFilter('sold')" id="btn-sold" class="flex-1 md:flex-none px-8 py-6 rounded-2xl font-black text-xl bg-white border-4 border-slate-200 text-slate-600">ขายแล้ว</button>
+                <button onclick="setFilter('all')" id="btn-all" class="flex-1 md:flex-none px-8 py-6 rounded-2xl font-black text-3xl bg-slate-900 text-white shadow-lg">ทั้งหมด</button>
+                <button onclick="setFilter('ready')" id="btn-ready" class="flex-1 md:flex-none px-8 py-6 rounded-2xl font-black text-3xl bg-white border-4 border-slate-200 text-slate-600">พร้อมขาย</button>
+                <button onclick="setFilter('sold')" id="btn-sold" class="flex-1 md:flex-none px-8 py-6 rounded-2xl font-black text-3xl bg-white border-4 border-slate-200 text-slate-600">ขายแล้ว</button>
             </div>
         </div>
 
@@ -176,37 +178,37 @@
 
                 <!-- Section 1: รายละเอียดตัวรถ -->
                 <section>
-                    <div class="section-header"><span>🏍️</span> รายละเอียดตัวรถ (ซื้อเข้า)</div>
+                    <div class="section-header"> รายละเอียดตัวรถ (ซื้อเข้า)</div>
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                         <div class="md:col-span-4">
                             <div onclick="document.getElementById('fileIn').click()" class="aspect-square bg-slate-100 border-4 border-dashed border-slate-400 rounded-[40px] flex flex-col items-center justify-center cursor-pointer hover:bg-slate-200 relative overflow-hidden transition-all shadow-inner">
                                 <img id="imgPreview" class="hidden w-full h-full object-cover">
                                 <div id="imgPlaceholder" class="text-center">
                                     <span class="text-7xl block mb-4">📸</span>
-                                    <span class="text-slate-500 font-black text-xl">กดเพื่อใส่รูปรถ</span>
+                                    <span class="text-slate-1000 font-black text-3xl">กดเพื่อใส่รูปรถ</span>
                                 </div>
                                 <input type="file" id="fileIn" class="hidden" accept="image/*" onchange="processImage(this)">
                             </div>
                         </div>
                         <div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div class="md:col-span-2">
-                                <label class="label-text">วันที่ซื้อรถเข้า</label>
+                                <label class="label-text  text-3xl ">วันที่ซื้อรถเข้า</label>
                                 <input type="text" id="dateBuy" class="input-line" placeholder="เช่น 01/01/2567">
                             </div>
                             <div>
-                                <label class="label-text">ยี่ห้อรถ (เช่น HONDA)</label>
+                                <label class="label-text text-3xl">ยี่ห้อรถ (เช่น HONDA)</label>
                                 <input type="text" id="brand" class="input-line">
                             </div>
                             <div>
-                                <label class="label-text">แบบ (เช่น เวฟ 110i)</label>
+                                <label class="label-text text-3xl">แบบ (เช่น เวฟ 110i)</label>
                                 <input type="text" id="modelType" class="input-line">
                             </div>
                             <div>
-                                <label class="label-text">รุ่นปี ค.ศ. (เช่น 2023)</label>
+                                <label class="label-text text-3xl">รุ่นปี ค.ศ. (เช่น 2023)</label>
                                 <input type="text" id="yearModel" class="input-line">
                             </div>
                             <div>
-                                <label class="label-text">วันจดทะเบียน</label>
+                                <label class="label-text  text-3xl">วันจดทะเบียน</label>
                                 <input type="text" id="regDate" class="input-line">
                             </div>
                         </div>
@@ -214,54 +216,54 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
                         <div class="bg-blue-100 p-5 rounded-3xl border-4 border-blue-300">
-                            <label class="label-text text-blue-900">เลขทะเบียนรถ</label>
+                            <label class="label-text text-blue-900  text-3xl">เลขทะเบียนรถ</label>
                             <input type="text" id="reg" class="input-line !border-blue-500 font-black !text-3xl uppercase !bg-transparent">
                         </div>
                         <div>
-                            <label class="label-text">จังหวัด</label>
+                            <label class="label-text  text-3xl">จังหวัด</label>
                             <input type="text" id="province" class="input-line">
                         </div>
                         <div>
-                            <label class="label-text">สีรถ</label>
+                            <label class="label-text text-3xl">สีรถ</label>
                             <input type="text" id="color" class="input-line">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="label-text text-red-700">เลขตัวรถ (Chassis No.)</label>
+                            <label class="label-text text-red-700  text-3xl">เลขตัวรถ (Chassis No.)</label>
                             <input type="text" id="chassis" class="input-line !border-red-300">
                         </div>
                         <div>
-                            <label class="label-text">อยู่ที่ (ตำแหน่งเลขตัวรถ)</label>
+                            <label class="label-text text-3xl">อยู่ที่ (ตำแหน่งเลขตัวรถ)</label>
                             <input type="text" id="chassisLoc" class="input-line">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="label-text text-red-700">เลขเครื่องยนต์ / มอเตอร์</label>
+                            <label class="label-text text-red-700  text-3xl">เลขเครื่องยนต์ / มอเตอร์</label>
                             <input type="text" id="engNo" class="input-line !border-red-300">
                         </div>
                         <div>
-                            <label class="label-text">ซีซี (CC)</label>
+                            <label class="label-text text-3xl">ซีซี (CC)</label>
                             <input type="text" id="cc" class="input-line">
                         </div>
                     </div>
                 </section>
 
                 <!-- Section 2: ข้อมูลเจ้าของเดิม -->
-                <section class="bg-slate-100 p-8 md:p-12 rounded-[40px] border-2 border-slate-200">
-                    <div class="section-header !bg-transparent !p-0 mb-8 !border-slate-400"><span>👤</span> ชื่อเจ้าของเดิม (คนที่ร้านซื้อต่อมา)</div>
+                <section class="bg-slate-100 p-8 md:p-12 rounded-[40px] border-2 border-slate-500">
+                    <div class="section-header !bg-transparent !p-0 mb-8 !border-slate-400"><span></span> ชื่อเจ้าของเดิม (คนที่ร้านซื้อต่อมา)</div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="md:col-span-2">
-                            <label class="label-text">ชื่อ-นามสกุล เจ้าของเดิม</label>
+                            <label class="label-text  text-3xl">ชื่อ-นามสกุล เจ้าของเดิม</label>
                             <input type="text" id="prevOwner" class="input-line !bg-transparent">
                         </div>
                         <div>
-                            <label class="label-text">เลขที่บัตรประชาชน</label>
+                            <label class="label-text text-3xl">เลขที่บัตรประชาชน</label>
                             <input type="text" id="prevId" class="input-line !bg-transparent">
                         </div>
                         <div>
-                            <label class="label-text">วันเกิด / สัญชาติ</label>
+                            <label class="label-text text-3xl">วันเกิด / สัญชาติ</label>
                             <input type="text" id="prevBirth" class="input-line !bg-transparent" placeholder="วันเกิด / สัญชาติ">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="label-text">ที่อยู่เจ้าของเดิม</label>
+                            <label class="label-text text-3xl">ที่อยู่เจ้าของเดิม</label>
                             <textarea id="prevAddr" class="input-line !bg-transparent" rows="2"></textarea>
                         </div>
                     </div>
@@ -270,47 +272,50 @@
                 <!-- Section 3: รายละเอียดการขาย -->
                 <section class="border-8 border-blue-600 p-8 md:p-14 rounded-[60px] relative bg-white shadow-2xl">
                     <div class="text-center mb-12">
-                        <h3 class="text-5xl font-black text-slate-900">สัญญาจะซื้อจะขาย</h3>
-                        <p class="text-2xl font-black text-blue-700 mt-4 tracking-wider">ร้านตงมอเตอร์ ยะลา</p>
-                        <p class="text-xl font-bold text-slate-500">โทร 073-214391</p>
+                        <h3 class="text-5xl font-black text-slate-900">สัญญาจะซื้อ จะขายรถจัรยานยนต์</h3>
+                        <p class="text-4xl font-black text-blue-700 mt-4 tracking-wider">ร้านตงมอเตอร์ ยะลา</p>
+                        <p class="text-2xl font-bold text-slate-500">13 ถ.วิฑูลอุทิศ 1 ต.สะเตง อ.เมือง จ.ยะลา</p>
+                        <p class="text-2xl font-bold text-slate-500">โทร 073-214391</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                         <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
-                            <label class="label-text text-slate-900">เล่มที่</label>
+                            <label class="label-text text-3xl text-slate-900">เล่มที่</label>
                             <input type="text" id="bookNo" class="input-line !bg-transparent">
                         </div>
                         <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
-                            <label class="label-text text-slate-900">เลขที่</label>
+                            <label class="label-text text-3xl text-slate-900">เลขที่ใบเสร็จ</label>
                             <input type="text" id="itemNo" class="input-line !bg-transparent">
                         </div>
                         <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
-                            <label class="label-text text-slate-900">วันที่ขาย</label>
+                            <label class="label-text text-3xl text-slate-900">วันที่ขาย</label>
                             <input type="text" id="soldDate" class="input-line !bg-transparent">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
                         <div class="md:col-span-3">
-                            <label class="label-text text-blue-900 font-black text-2xl mb-4">🛒 ชื่อลูกค้า (ผู้ซื้อใหม่)</label>
-                            <input type="text" id="owner" class="input-line !text-4xl !border-blue-700 font-black" placeholder="ชื่อลูกค้า">
+                            <label class="label-text text-blue-900 font-black text-3xl mb-4">🛒 ชื่อลูกค้า (ผู้ซื้อใหม่)</label>
+                            <input type="text" id="owner" class="input-line !h-auto !text-1xl !border-blue-700 font-black max-w-md max-h-md pb-2 leading-normal" placeholder="ชื่อลูกค้า">
                         </div>
-                        <div class="bg-amber-100 p-6 rounded-3xl border-4 border-amber-400 shadow-lg">
-                            <label class="label-text text-amber-900 font-black text-xl mb-3">💰 ราคาขาย</label>
-                            <input type="number" id="salePrice" class="input-line !bg-transparent font-black !text-4xl !text-amber-900 !border-amber-600" placeholder="0">
+                        <div class="md:col-span-3">
+                        <div class="bg-amber-100 p-6 rounded-3xl border-4 border-amber-400 shadow-lg w-fit">
+                            <label class="label-text text-amber-900 font-black text-3xl mb-3 block">💰 ราคาขาย</label>
+                            <input type="number" id="salePrice" class="input-line !bg-transparent font-black !text-4xl !text-amber-900 !border-amber-600 w-full" placeholder="0">
                         </div>
+                    </div>
                         <div class="md:col-span-4">
-                            <label class="label-text text-slate-900">ที่อยู่ผู้ซื้อ</label>
+                            <label class="label-text text-3xl text-slate-900">ที่อยู่ผู้ซื้อ</label>
                             <textarea id="ownerAddr" class="input-line" rows="2"></textarea>
                         </div>
                     </div>
 
                     <div class="mt-12">
-                        <label class="label-text font-black text-slate-900 text-2xl mb-6">การโอนทะเบียนรถ</label>
+                        <label class="label-text font-black text-slate-900 text-3xl mb-6">การโอนทะเบียนรถ</label>
                         <div class="flex flex-col md:flex-row gap-6">
                             <div class="flex gap-4 flex-1">
-                                <button type="button" onclick="setTransfer('โอนเอง')" id="btnSelf" class="flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-200 transition-all bg-white text-slate-400">ลูกค้าโอนเอง</button>
-                                <button type="button" onclick="setTransfer('โอนให้')" id="btnShop" class="flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-200 transition-all bg-white text-slate-400">ร้านโอนให้</button>
+                                <button type="button" onclick="setTransfer('โอนเอง')" id="btnSelf" class="flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-500 transition-all bg-white text-slate-800">ลูกค้าโอนเอง</button>
+                                <button type="button" onclick="setTransfer('โอนให้')" id="btnShop" class="flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-500 transition-all bg-white text-slate-800">ร้านโอนให้</button>
                                 <input type="hidden" id="transferType" value="โอนเอง">
                             </div>
                             <div id="transferInputWrap" class="flex-[1.2] w-full hidden">
@@ -325,7 +330,7 @@
                     <label class="text-5xl font-black text-emerald-900 mb-8 tracking-tighter">📗 วันที่ลูกค้ามารับเล่มทะเบียนจริง</label>
                     <div class="w-full max-w-2xl relative">
                         <span class="absolute left-6 top-1/2 -translate-y-1/2 text-5xl">📅</span>
-                        <input type="text" id="receiveBook" class="input-line !text-center !text-7xl !font-black !text-emerald-700 !border-emerald-600 bg-white rounded-3xl p-10 pl-24 w-full shadow-inner placeholder:text-emerald-100" placeholder="00 / 00 / 00">
+                        <input type="text" id="receiveBook" class="input-line !text-center !text-7xl !font-black !text-emerald-700 !border-emerald-800 bg-white rounded-3xl p-10 pl-24 w-full shadow-inner placeholder:text-emerald-500" placeholder="00 / 00 / 00">
                     </div>
                     <p class="mt-4 text-emerald-600 font-bold text-xl">* กรอกวันที่เพื่อแสดงสถานะ "รับเล่มแล้ว" ที่หน้าหลัก</p>
                 </div>
@@ -346,13 +351,13 @@
         <div class="bg-white w-full max-w-md rounded-[50px] shadow-2xl overflow-hidden my-auto border-4 border-slate-900 p-10">
             <h3 class="text-3xl font-black mb-8 text-center underline">การตั้งค่าระบบ</h3>
             <div class="space-y-6">
-                <button onclick="exportData()" class="w-full bg-blue-100 hover:bg-blue-200 p-7 rounded-[30px] font-black text-2xl text-blue-800 flex justify-between items-center transition-all shadow-md">
+                <button onclick="exportData()" class="w-full bg-blue-700 hover:bg-blue-900 p-7 rounded-[30px] font-black text-2xl text-white flex justify-between items-center transition-all shadow-md">
                     <span>📤 สำรองข้อมูล</span>
                     <span class="text-4xl">💾</span>
                 </button>
                 <div class="relative">
                     <input type="file" id="importFile" class="hidden" accept=".json" onchange="importData(this)">
-                    <button onclick="document.getElementById('importFile').click()" class="w-full bg-emerald-100 hover:bg-emerald-200 p-7 rounded-[30px] font-black text-2xl text-emerald-800 flex justify-between items-center transition-all shadow-md">
+                    <button onclick="document.getElementById('importFile').click()" class="w-full bg-emerald-700 hover:bg-emerald-900 p-7 rounded-[30px] font-black text-2xl text-white flex justify-between items-center transition-all shadow-md">
                         <span>📥 นำเข้าข้อมูล</span>
                         <span class="text-4xl">📂</span>
                     </button>
@@ -390,9 +395,9 @@
             ['all', 'ready', 'sold'].forEach(btn => {
                 const el = document.getElementById('btn-' + btn);
                 if (btn === f) {
-                    el.className = "px-8 py-6 rounded-2xl font-black text-xl bg-slate-900 text-white shadow-lg";
+                    el.className = "px-8 py-6 rounded-2xl font-black text-3xl bg-slate-900 text-white shadow-lg";
                 } else {
-                    el.className = "px-8 py-6 rounded-2xl font-black text-xl bg-white border-4 border-slate-200 text-slate-600";
+                    el.className = "px-8 py-6 rounded-2xl font-black text-3xl bg-white border-4 border-slate-200 text-slate-600";
                 }
             });
             render();
@@ -406,11 +411,11 @@
 
             if (val === 'โอนให้') {
                 shopBtn.className = "flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-blue-600 bg-blue-600 text-white shadow-xl scale-105 transition-all";
-                selfBtn.className = "flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-200 bg-white text-slate-300";
+                selfBtn.className = "flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-400 bg-white text-slate-800";
                 wrap.classList.remove('hidden');
             } else {
                 selfBtn.className = "flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-blue-600 bg-blue-600 text-white shadow-xl scale-105 transition-all";
-                shopBtn.className = "flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-200 bg-white text-slate-300";
+                shopBtn.className = "flex-1 py-6 rounded-3xl font-black text-2xl border-4 border-slate-400 bg-white text-slate-800";
                 wrap.classList.add('hidden');
             }
         }
@@ -503,7 +508,7 @@
                 card.onclick = () => editItem(item.id);
                 
                 const isSold = !!item.owner;
-                const statusColor = isSold ? 'bg-red-500' : 'bg-emerald-500';
+                const statusColor = isSold ? 'bg-red-500 ' : 'bg-emerald-500';
                 const statusText = isSold ? 'ขายแล้ว' : 'พร้อมขาย';
 
                 card.innerHTML = `
@@ -517,7 +522,7 @@
                         </div>
                         <p class="text-amber-300 font-black text-2xl uppercase">${item.brand || '-'} <span class="text-white/70">${item.modelType || ''}</span></p>
                         <div class="mt-4 pt-4 border-t border-white/10">
-                            <p class="text-white/60 font-bold text-xl truncate">ลูกค้า: <span class="text-white font-black">${item.owner || '---'}</span></p>
+                            <p class="text-white/100 font-bold text-2xl truncate">ลูกค้า: <span class="text-white font-black">${item.owner || '---'}</span></p>
                             ${item.salePrice ? `<p class="mt-2 text-3xl font-black text-amber-400">฿${Number(item.salePrice).toLocaleString()}</p>` : ''}
                         </div>
                         
